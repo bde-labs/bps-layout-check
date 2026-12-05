@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")"
+export PYTHONDONTWRITEBYTECODE=1
+python3 -B -m unittest discover -s tests -t .
+python3 -B -m bps_layout_check samples/county_clean.txt >/dev/null
+status=0
+python3 -B -m bps_layout_check samples/county_bad_groups.txt >/dev/null || status=$?
+[ "$status" -eq 1 ]
+status=0
+python3 -B -m bps_layout_check samples/unknown_header.txt >/dev/null || status=$?
+[ "$status" -eq 2 ]
